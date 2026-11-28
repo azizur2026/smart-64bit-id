@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+import argparse, os, sys, json
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "python"))
+from s64client import Lib, Store, S64Service, make_log_path
+
+def fmt(code, lib):
+    if code == 0: return "OK"
+    if code >= 1000: return "CTRL-%d %s" % (code, lib.name(code))
+    return "E%03d %s" % (code, lib.name(code))
+
+VERBS = {'-insert': 'insert', '-get': 'get', '-validate': 'validate',
+         '-list': 'list', '-allocate': 'allocate', '-set-state': 'set-state'}
+
+def norm(argv):
+    out = []
+    for a in argv:
+        if a in VERBS:
+            out.append(VERBS[a]); continue
+        if a.startswith('-engine=') or a.startswith('-id=') or \
+           a.startswith('-class=') or a.startswith('-state='):
+            out.append('--' + a[1:]); continue
+        out.append(a)
+    return out
+
+def main():
+    p = argparse.ArgumentParser(prog='S64-Control')
+    p.add_argument('-L', '--log-level', type=int, choices=[1, 2, 3], default=1)
+    p.add_argument('--log-file', default=None)
+    p.add_argument('--dsn', default=None)
+    sp = p.add_subparsers(dest='cmd', required=True)
+
+    s = sp.add_parser('validate'); s.add_argument('--id', required=True)
+    s = sp.add_parser('get');      s.add_argument('--id', required=True)
+    s = sp.add_parser('insert');   s.add_argument('--id', required=True)
+    s.add_argument('--engine', type=int, default=None)
+    s = sp.add_parser('set-state'); s.add_argument('--id', required=True)
+    s.add_argument('--state', required=True)
+    s = sp.add_parser('create-contact'); s.add_argument('--engine', type=int, required=True)
+    s.add_argument('--firstname', default=''); s.add_argument('--lastname', required=True)
+    s.add_argument('--email', default=''); s.add_argument('--poste', default='')
+    s = sp.add_parser('read-contact'); s.add_argument('--engine', type=int, required=True)
+    s.add_argument('--email', default=''); s.add_argument('--id', default='')
+    s = sp.add_parser('update-contact'); s.add_argument('--engine', type=int, required=True)
+    s.add_argument('--id', required=True); s.add_argument('--poste', default='')
+    s.add_argument('--phone', default='')
+    s.add_argument('--s64-id', dest='s64_id', default='')
+    s = sp.add_parser('list');     s.add_argument('--class', dest='cls', type=int, required=True)
+    s = sp.add_parser('allocate'); s.add_argument('--class', dest='cls', type=int, required=True)
+    s.add_argument('--engine', type=int, default=None)
+
+    a = p.parse_args(norm(sys.argv[1:]))
+    lib = Lib(); lib.level(a.log_level)
+    lf = a.log_file or make_log_path()
+    try:
+        os.makedirs(os.path.dirname(lf) or '.', exist_ok=True)
+    except Exception:
+        lf = '/tmp/s64.log'
+    lib.logfile(lf)
+    svc = S64Service(lib, Store(a.dsn) if a.dsn else Store())
+
+    if a.cmd == 'validate':
+        code = svc.validate(a.id.upper())
+        print("OK" if code == 0 else "E%03d %s" % (code, lib.name(code)))
+    elif a.cmd == 'insert':
+        code = svc.insert(a.id.upper(), a.engine)
+        print("OK inserted" if code == 0 else "E%03d %s" % (code, lib.name(code)))
+    elif a.cmd == 'set-state':
+        code = svc.set_state(a.id.upper(), a.state)
+        print("OK" if code == 0 else "E%03d %s" % (code, lib.name(code)))
+    elif a.cmd == 'get':
+        hx = a.id.upper()
+        rec = svc.store.find(hx)
+        if not rec:
+            print("not found")
+        else:
+            st = svc.store.state_of(hx)
+            print("class=%d engine=%d local=%d profile=%s role=%d state=%s"
+                  % (rec[0], rec[1], rec[2], rec[3], rec[4], st or "-"))
+    elif a.cmd == 'allocate':
+        code, hx = svc.allocate(a.cls, a.engine)
+        print(hx if code == 0 else fmt(code, lib))
+    elif a.cmd == 'create-contact':
+        code, obj = svc.contact_create(a.engine, {"firstname": a.firstname,
+                     "lastname": a.lastname, "email": a.email, "poste": a.poste})
+        print(fmt(code, lib) if code else "created id=%s" % (obj.get("id") if isinstance(obj, dict) else obj))
+    elif a.cmd == 'read-contact':
+        key, val = ("id", a.id) if a.id else ("email", a.email)
+        code, obj = svc.contact_read(a.engine, key, val)
+        if code: print(fmt(code, lib))
+        else:
+            d = {k: obj.get(k) for k in ("id", "firstname", "lastname", "email", "poste", "phone_pro")}
+            d["s64_id"] = (obj.get("array_options") or {}).get("options_s64_id")
+            print(json.dumps(d))
+    elif a.cmd == 'update-contact':
+        if a.s64_id:
+            code, msg = svc.bind_identity(1, a.engine, a.id, a.s64_id.upper())
+            print(fmt(code, lib) if code else msg)
+        else:
+            payload = {"id": a.id}
+            if a.poste: payload["poste"] = a.poste
+            if a.phone: payload["phone_pro"] = a.phone
+            code, obj = svc.contact_update(a.engine, payload)
+            print(fmt(code, lib) if code else "updated id=%s" % a.id)
+    elif a.cmd == 'list':
+        with svc.store.cx.cursor() as c:
+            c.execute("SELECT class_id, engine_no, local_id, hex FROM s64.class_property "
+                      "WHERE class_id=%s ORDER BY engine_no, local_id", (a.cls,))
+            for r in c.fetchall():
+                print("%d %d %d %s" % r)
+    return 0
+
+if __name__ == '__main__':
+    sys.exit(main())

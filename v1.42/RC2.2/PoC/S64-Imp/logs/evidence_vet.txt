@@ -1,0 +1,9 @@
+PASS dup VEID rejected            
+PASS class/VEID mismatch          
+PASS status inactive blocked      got 1001
+PASS status retired blocked       got 1002
+PASS status bogus blocked         got 1004
+PASS missing VEID -> E013         got 13
+PASS route A                      engine-a:9101
+PASS route B                      engine-b:9102
+8 passed, 0 failed

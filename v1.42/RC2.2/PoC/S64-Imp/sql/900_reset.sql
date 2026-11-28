@@ -1,0 +1,4 @@
+-- DESTRUCTIVE. PoC reset only. NEVER run against a live installation.
+DROP SCHEMA IF EXISTS s64 CASCADE;
+DROP SCHEMA IF EXISTS engine_a CASCADE;
+DROP SCHEMA IF EXISTS engine_b CASCADE;

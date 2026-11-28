@@ -1,0 +1,31 @@
+{
+  "table_version": "2.0.0",
+  "virtual_engine_table": [
+    {
+      "virtual_engine_id": 2097194,
+      "engine_identifier": "engine-a:9101",
+      "lifecycle_state": "STATE_ACTIVE",
+      "generation_epoch": 1,
+      "lineage": [],
+      "class": "0001",
+      "engine_name": "S64 Engine A",
+      "location": "United Kingdom",
+      "registered_at": "2026-11-27T00:00:00Z",
+      "last_updated": "2026-11-28T09:38:49Z",
+      "remarks": "PoC"
+    },
+    {
+      "virtual_engine_id": 2097195,
+      "engine_identifier": "engine-b:9102",
+      "lifecycle_state": "STATE_ACTIVE",
+      "generation_epoch": 1,
+      "lineage": [],
+      "class": "0001",
+      "engine_name": "S64 Engine B",
+      "location": "United States",
+      "registered_at": "2026-11-27T00:00:00Z",
+      "last_updated": "2026-11-28T09:38:49Z",
+      "remarks": "PoC"
+    }
+  ]
+}

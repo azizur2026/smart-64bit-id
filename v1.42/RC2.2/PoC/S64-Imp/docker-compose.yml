@@ -1,0 +1,72 @@
+
+services:
+  db:
+    image: postgres:16
+    ports:
+      - "127.0.0.1:55432:5432"
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: postgres
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  odoo:
+    image: odoo:19.0-20261123
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOST: db
+      S64_DSN: host=db port=5432 dbname=s64 user=odoo password=${POSTGRES_PASSWORD}
+      S64_LIB: /opt/s64/native/build/libs64.so
+      S64_VET: /opt/s64/config/virtual_engine_table.json
+      USER: odoo
+      PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:8069:8069"
+    volumes:
+      - ./data/odoo:/var/lib/odoo
+      - ./addons:/mnt/extra-addons
+      - ./:/opt/s64:ro
+
+  engine-a:
+    image: odoo:19.0-20261123
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      S64_DSN: host=db port=5432 dbname=s64 user=odoo password=${POSTGRES_PASSWORD}
+    volumes:
+      - ./:/opt/s64:ro
+    command: ["python3", "/opt/s64/engine/engine_service.py", "--port", "9101", "--schema", "engine_a", "--bind", "0.0.0.0"]
+
+  engine-b:
+    image: odoo:19.0-20261123
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      S64_DSN: host=db port=5432 dbname=s64 user=odoo password=${POSTGRES_PASSWORD}
+      DOLI_URL: http://s64_dolibarr_app:80
+      DOLI_APIKEY: ${DOLI_APIKEY}
+    volumes:
+      - ./:/opt/s64:ro
+    command: ["python3", "/opt/s64/engine/engine_service.py", "--port", "9102", "--schema", "engine_b", "--bind", "0.0.0.0"]
+    networks:
+      - default
+      - doli
+
+networks:
+  doli:
+    external: true
+    name: s64-dolibarr_dolibarr_net

@@ -1,0 +1,20 @@
+.env
+.db_password
+data/
+backups/
+logs/
+native/build/
+*.so
+__pycache__/
+*.pyc
+
+# housekeeping
+*.bak
+
+# Include the reviewed PoC evidence logs in the publication
+!logs/
+!logs/**
+
+# Include reviewed Dolibarr evidence logs
+!docs/evidence/dolibarr/cli_routing.log
+!docs/evidence/dolibarr/engine_b_requests.log

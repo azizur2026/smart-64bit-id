@@ -1,0 +1,1 @@
+{"id": "2", "firstname": "S64", "lastname": "Engine B CLI Test", "email": "s64.engb.cli.20261128@example.com", "poste": "Senior PoC Engineer", "phone_pro": ""}

@@ -1,0 +1,18 @@
+{
+  "events": [
+    {
+      "timestamp": "2026-11-27T00:00:00Z",
+      "virtual_engine_id": 2097194,
+      "event": "registered",
+      "status": "active",
+      "description": "Engine A registered"
+    },
+    {
+      "timestamp": "2026-11-27T00:00:00Z",
+      "virtual_engine_id": 2097195,
+      "event": "registered",
+      "status": "active",
+      "description": "Engine B registered"
+    }
+  ]
+}

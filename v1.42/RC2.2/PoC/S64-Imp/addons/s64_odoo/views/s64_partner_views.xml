@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_partner_form_s64" model="ir.ui.view">
+    <field name="name">res.partner.form.s64</field>
+    <field name="model">res.partner</field>
+    <field name="inherit_id" ref="base.view_partner_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <group string="SMART 64Bit ID" invisible="is_company">
+          <field name="s64_id" readonly="1"/>
+          <field name="s64_class" readonly="1"/>
+          <field name="s64_status" readonly="1"/>
+          <button name="action_s64_allocate" string="Allocate S64"
+                  type="object" class="btn-primary"/>
+          <button name="action_s64_validate" string="Validate"
+                  type="object"/>
+        </group>
+      </xpath>
+    </field>
+  </record>
+</odoo>

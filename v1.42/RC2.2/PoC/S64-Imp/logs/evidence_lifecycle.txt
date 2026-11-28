@@ -1,0 +1,11 @@
+PASS quarantined: route blocked 
+PASS quarantined: alloc blocked 
+PASS active: route ok           
+PASS active: alloc ok           
+PASS retired: route blocked     
+PASS retired: alloc blocked     
+PASS exhausted: route ok        
+PASS exhausted: alloc blocked   
+PASS invalid state blocked      
+PASS missing VEID               
+10 passed, 0 failed
