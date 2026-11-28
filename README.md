@@ -51,6 +51,42 @@ The structural changes introduced in RC2.2 should not be retroactively attribute
 - [v1.42 RC2.2 Release](https://github.com/azizur2026/smart-64bit-id/releases/tag/v1.42-rc2.2)
 - [RC2.2 Directory](v1.42/RC2.2/)
 
+### Implementation Proof of Concept (PoC)
+
+The S64 v1.42 RC2.2 implementation PoC demonstrates a defined subset of the specification through a working implementation and integration test environment.
+
+**PoC Release:** [SMART 64-Bit ID v1.42 RC2.2 — Proof of Concept](https://github.com/azizur2026/smart-64bit-id/releases/tag/v1.42-rc2.2-poc)
+
+**Documentation and Source:**
+
+- [PoC Publication README](v1.42/RC2.2/PoC/PUBLICATION-README.md)
+- [PoC Source Directory](v1.42/RC2.2/PoC/S64-Imp/)
+- [Dolibarr Deployment Archive](v1.42/RC2.2/PoC/s64-dolibarr-review.tgz)
+- [Dolibarr Database Schema](v1.42/RC2.2/PoC/dolibarr-schema.sql)
+
+**Recorded Verification Results:**
+
+- Native core: 30/30 passed
+- Negative validation: 14/14 passed
+- Lifecycle: 10/10 passed
+- VET: 8/8 passed
+- Integrity: 12/12 passed
+- Admin/history: 5/5 passed
+
+**Total: 79/79 checks passed.**
+
+A separate single-host multiprocess concurrency smoke test completed successfully with 8 allocation requests and 4 workers.
+
+**Scope and Limitations:**
+
+This PoC is an implementation demonstration, not a declaration of full specification conformance, production readiness, or security certification.
+
+Multi-host distributed coordination, full QDH recovery, tombstone-based non-reuse, rollover handling, distributed leases, allocation idempotency, automated pending-allocation recovery, and cross-system atomicity remain outside the demonstrated implementation scope. The lifecycle-transition/reservation race also remains a documented limitation.
+
+Geographical engine locations are simulated and do not represent geographically distributed deployments.
+
+The normative specification remains separate from the implementation PoC. Test results apply only to the documented implementation, environment, and test scope.
+
 > RC2.2 is a release candidate, not a declaration of stable status or production readiness.
 
 ---
