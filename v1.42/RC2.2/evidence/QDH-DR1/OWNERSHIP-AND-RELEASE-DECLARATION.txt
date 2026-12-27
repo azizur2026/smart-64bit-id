@@ -1,0 +1,56 @@
+SMART 64-BIT ID — QDH DR1
+OWNERSHIP AND RELEASE DECLARATION
+
+Owner and Author: Md. Azizur Rahman
+Contact: contact@samara.com.bd
+Declaration Date: 2026-12-27
+Release: Draft Release 1 (DR1)
+Target: SMART 64-Bit ID v1.42 — RC2.2
+License: GNU Affero General Public License v3.0 (AGPL-3.0)
+
+1. AUTHORSHIP AND RIGHTS
+
+I, Md. Azizur Rahman, am the author of the QDH DR1 document and have
+the necessary rights and authority to publish these three files under
+GNU AGPL-3.0.
+
+2. RELEASE FILES
+
+QDH/QDH-TESTING-AND-QUALIFICATION-DR1.md
+SHA-256: e88b56e76e1e9432b28d87cf562fc56403d8b5356ed0da4a0cde650bc7b59b09
+
+QDH/QDH-TESTING-AND-QUALIFICATION-DR1.pdf
+SHA-256: 9f9203afc8a1ddb2f86a5b398551b1229b332e5f072c7f66384722cddfd258bc
+
+QDH/QDH-TESTING-AND-QUALIFICATION-DR1.docx
+SHA-256: 312a3b952ddec93bdd061f6641c8912790e694e690cd15e88c70d582be45756f
+
+3. DIGITAL SIGNING KEY
+
+OpenPGP primary-key fingerprint:
+DA84A08B7EB7A3B757892755191AE8D01D88B194
+
+Key ID: 191AE8D01D88B194
+Key type: RSA 4096
+Created: 2026-12-27
+Expires: 2031-12-26
+
+4. RELEASE AND VERIFICATION
+
+The accompanying SHA256SUMS.txt file records the checksums of the
+three release files. The detached OpenPGP signature for this
+declaration, when published, can be verified using the author's
+public key and the fingerprint stated above.
+
+This declaration records the author's assertion of authorship and
+publishing authority. The signature verifies control of the stated
+OpenPGP key; it does not independently establish the signer's
+real-world identity.
+
+The document is a public draft for review. Its proposed procedures
+and timings have not been independently validated.
+
+Signed:
+
+Md. Azizur Rahman
+Author and Owner
